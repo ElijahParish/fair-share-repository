@@ -1,0 +1,643 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="What would it take to prevent avoidable suffering if everyone did their fair share? Explore the ethics and economics of mutual aid."/><meta property="og:title" content="The Fair Share Project"/><meta property="og:description" content="An interactive exploration of the ethics and economics of mutual aid."/><meta name="theme-color" content="#275b50"><title>The Fair Share Project | Fair Share Calculator</title><style>
+:root{--ink:#213c34;--body:#263a34;--muted:#53675e;--green:#275b50;--line:#dce3db;--paper:#f8f7f2;--white:#fff;--gold:#a77c3d}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--paper);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--body)}a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button,input,select{font:inherit}button,input,select{border:1px solid #b9c9bf;border-radius:7px;padding:10px 12px;background:white;color:var(--ink)}button{cursor:pointer}button:hover{background:#e9f0ea}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b58138;outline-offset:3px}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#1e493f}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}input[type=range]{width:100%;accent-color:var(--green);padding:0}input[type=checkbox]{accent-color:var(--green);width:19px;height:19px;flex:none}input[type=number],select{width:100%}label{font-weight:650}small,.small{font-size:.87rem;color:var(--muted)}h1,h2,h3,p{margin:0 0 13px}h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.12;font-weight:500;color:var(--ink)}h1{font-size:clamp(2.7rem,6vw,5.15rem);letter-spacing:-.045em;max-width:900px}h2{font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-.035em}h3{font-size:1.05rem;color:var(--ink)}header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}nav{max-width:1190px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 24px}nav a{text-decoration:none;font-size:.88rem;font-weight:600}.brand{font-family:Georgia,serif;display:flex;align-items:center;gap:9px;font-size:1.13rem;white-space:nowrap}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.mark{width:30px;height:30px;border:1.5px solid var(--green);border-radius:50%;background:conic-gradient(var(--green) 0 25%,transparent 25% 50%,var(--green) 50% 75%,transparent 75%);flex:none}.wrap{max-width:1190px;padding:0 24px;margin:auto}.hero{padding:68px 0 48px;border-bottom:1px solid var(--line)}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-weight:750;font-size:.74rem;color:var(--green);margin-bottom:13px}.lede{font-size:1.18rem;max-width:770px;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.cta{display:inline-block;text-decoration:none;background:var(--green);color:white;padding:13px 18px;border-radius:7px;font-weight:650}.cta.secondary{background:transparent;border:1px solid var(--line);color:var(--green)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:28px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:22px}.metric strong{font-family:Georgia,serif;display:block;font-size:2.1rem;font-weight:500;color:var(--green);line-height:1.2;margin:5px 0}.section{padding:48px 0;border-bottom:1px solid var(--line)}.intro{max-width:790px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:20px;align-items:start;margin-top:23px}.stack{display:grid;gap:15px}.panel .top{display:flex;justify-content:space-between;gap:10px;align-items:center}.field{margin:14px 0}.field label{display:block;margin-bottom:5px}.number{font-size:clamp(2.3rem,5vw,3.9rem);font-family:Georgia,serif;color:var(--green);line-height:1.04;overflow-wrap:anywhere;margin:10px 0}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.tile{border-top:1px solid var(--line);padding-top:12px;min-width:0}.tile strong{font-size:1.25rem;display:block;overflow-wrap:anywhere}.pills{display:flex;gap:8px;flex-wrap:wrap}.pills button{font-size:.86rem;padding:7px 10px}.person{font-size:.88rem}.controlrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.bar{height:10px;border-radius:5px;background:#e7ede8;overflow:hidden;margin:7px 0}.fill{height:100%;background:var(--green);border-radius:5px;transition:width .15s}.warning{background:#fcf5e5;border-left:3px solid var(--gold);padding:10px 12px;font-size:.87rem;color:#684c21;margin:12px 0}.note{background:#eef3ef;padding:11px 13px;border-radius:7px;font-size:.89rem;margin:12px 0}.result{position:sticky;top:83px}.cause-table{width:100%;border-collapse:collapse;font-size:.89rem}.cause-table th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--line);color:var(--muted);font-size:.78rem}.cause-table td{vertical-align:top;border-bottom:1px solid var(--line);padding:12px 8px}.cause-table th:last-child,.cause-table td:last-child{text-align:right}.cause-table label{display:flex;align-items:flex-start;gap:8px}.cause-table td details{margin-left:27px}.cause-table input[type=number]{width:100px;padding:6px;font-size:.85rem}.tag{display:inline-block;font-size:.73rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-top:4px}.tablewrap{overflow-x:auto}.tablewrap table{min-width:580px}details summary{cursor:pointer;color:var(--green);font-weight:600}details p{margin-top:6px}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.quote{font-family:Georgia,serif;font-size:1.2rem;line-height:1.6;border-left:3px solid #719b88;padding:6px 0 6px 20px;margin:18px 0;color:var(--ink)}.quote cite{display:block;font:normal .8rem system-ui;color:var(--muted);margin-top:10px}.table{width:100%;border-collapse:collapse;font-size:.88rem}.table td,.table th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}.table td:not(:first-child),.table th:not(:first-child){text-align:right}.table td{overflow-wrap:anywhere}.classgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.classgrid button{text-align:left;padding:17px;white-space:normal}.classgrid strong{display:block;font-size:1.04rem}.classgrid span{display:block;margin:4px 0;color:var(--muted);font-size:.85rem}.classgrid .amount{font-size:1.4rem;font-family:Georgia,serif;color:var(--green)}.formula{font-family:Georgia,serif;background:#edf2ed;padding:14px;border-radius:6px;overflow-wrap:anywhere}.footer{padding:27px 0 45px;color:var(--muted);font-size:.85rem}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}[hidden]{display:none!important}@media(max-width:850px){.layout,.split{grid-template-columns:1fr}.result{position:static}.navlinks{gap:10px}nav{align-items:flex-start;flex-direction:column}.classgrid{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:1fr 1fr}.hero{padding:44px 0 30px}html{scroll-padding-top:110px}}@media(max-width:470px){.wrap{padding:0 15px}nav{padding:10px 15px}.metrics,.classgrid{grid-template-columns:1fr}.panel,.metric{padding:17px}.resultgrid{gap:8px}.navlinks a{font-size:.78rem}.section{padding:33px 0}}@media print{header,.actions,button,input,select,.pills{display:none!important}.result{position:static}.layout,.split{display:block}.panel{break-inside:avoid}.section{padding:16px 0}}
+.skip{position:absolute;left:12px;top:-80px;background:white;padding:12px;z-index:9}.skip:focus{top:8px}.philosophy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}.philosophy-grid .panel{padding:24px}.philosophy-grid h3{font-family:Georgia,serif;font-size:1.45rem;font-weight:500}.philosophy-grid p:last-child{margin-bottom:0}.quote{font-size:1.16rem}.statusline{min-height:1.5em;margin:8px 0 0}.print-only{display:none}@media(max-width:850px){.philosophy-grid{grid-template-columns:1fr}}@media print{.print-only{display:block}.print-only pre{white-space:pre-wrap;font:11pt system-ui}.skip{display:none}.philosophy-grid{display:block}.philosophy-grid .panel{margin-bottom:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
+</style></head><body><a class="skip" href="#calculator">Skip to calculator</a><header><nav aria-label="Main navigation"><a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>The Fair Share Project</a><div class="navlinks"><a href="#calculator">Calculator</a><a href="#causes">Causes</a><a href="#philosophy">Philosophy</a><a href="#classroom">Classroom</a><a href="#methodology">Methodology</a></div></nav></header><main class="wrap"><section id="home" class="hero"><div class="eyebrow">An exploration of mutual aid · Educational edition 0.3</div><h1>What would it take to do our fair share?</h1><p class="lede">What would each of us need to contribute to alleviate serious, preventable suffering if everyone did their part? Explore the costs of mutual aid, competing ideas of fairness, and the consequences of noncompliance.</p><div class="actions"><a class="cta" href="#calculator">Calculate your fair share</a><a class="cta secondary" href="#philosophy">Explore the philosophy</a></div><div class="metrics"><div class="metric"><span class="small">Core health financing targets</span><strong id="heroCost">—</strong><span class="small">Five annual or annualized estimates</span></div><div class="metric"><span class="small">World income benchmark</span><strong id="heroRate">—</strong><span class="small">As a fraction of world GNI, 2025</span></div><div class="metric"><span class="small">Humanitarian objectives</span><strong id="heroCount">—</strong><span class="small">Explore the catalogue</span></div></div></section>
+<section class="section" id="calculator"><div class="eyebrow">01 / Calculator</div><h2>The Fair Share Calculator</h2><p class="intro">Choose the humanitarian goals, enter an annual income, and decide how the burdens should be shared. The calculator explores candidate principles of mutual aid.</p><div class="layout"><div class="stack"><div class="panel"><h3>1. Whose income?</h3><div class="pills" id="personButtons"></div><div class="field"><label for="income">Annual pretax income (USD)</label><input id="income" type="number" min="0" max="1000000000000000" step="any" value="50000"><p class="small" id="personNote">Use your own income or a fictional case. Entries stay in your browser.</p></div><div class="field"><label for="adults">Adults sharing this income</label><select id="adults"><option value="1">1 adult</option><option value="2">2 adults (equal split)</option></select><p class="small">Income is divided equally between adults.</p></div></div><div class="panel"><h3>2. Collective ambition</h3><div class="pills" id="presets"><button data-preset="core" aria-pressed="true">Core health</button><button data-preset="death">Prevent deaths</button><button data-preset="suffering">Severe suffering</button><button data-preset="needs">Basic needs</button><button data-preset="broad">Extreme deprivation</button><button data-preset="none">Custom / clear</button></div><p id="presetNote" class="small" style="margin-top:10px"></p><p class="small"><a href="#causes">Customize the selected causes</a> or inspect their costs and sources.</p><div class="field"><label for="progress">Degree of progressivity</label><div class="controlrow"><span class="small">Flat percentage</span><strong id="progressValue">50%</strong><span class="small">Strongly progressive</span></div><input id="progress" type="range" min="0" max="100" value="50" step="1"><p class="small">Higher progressivity shifts more of the burden to higher earners. <a href="#methodology">How it is calculated</a>.</p></div></div><div class="panel"><h3>3. What if others do not contribute?</h3><div class="field"><label for="participationMode">Participation assumption</label><select id="participationMode"><option value="uniform">Uniform across income groups</option><option value="groups">Vary by income group</option></select></div><div id="uniform"><div class="controlrow"><label for="participation">Participation</label><strong id="participationValue">100%</strong></div><input id="participation" type="range" min="0" max="100" value="100"></div><div id="groupControls" hidden></div><p class="small">Participation measures the share of assessed contributions paid, not the share of people. The calculator treats you as a participant.</p><div class="field"><div class="controlrow"><label for="slack">Fraction of missing burden accepted</label><strong id="slackValue">0%</strong></div><input id="slack" type="range" min="0" max="100" value="0"><div class="controlrow small"><span>Strict fair share</span><span>Full slack-taking</span></div></div><div class="field"><label for="given">Already contributed to these selected gaps (USD/year)</label><input id="given" type="number" min="0" step="any" value="0"><p class="small">Do not count aid already subtracted from the target or unrelated donations.</p></div></div></div><aside class="panel result" aria-label="Calculation results"><div class="eyebrow">Your annual contribution</div><div class="number" id="ideal" aria-live="polite">—</div><p id="idealRate" class="small">Under full compliance</p><div class="resultgrid"><div class="tile"><span class="small">Per month</span><strong id="monthly">—</strong></div><div class="tile"><span class="small">Flat-rate benchmark</span><strong id="flat">—</strong></div><div class="tile"><span class="small">Selected annual target</span><strong id="budget">—</strong></div><div class="tile"><span class="small">Share of world GNI</span><strong id="worldRate">—</strong></div></div><div class="note" id="composition">—</div><div class="warning" id="overlapNotice" hidden></div><h3 style="margin-top:20px">Under your noncompliance assumptions</h3><table class="table"><tbody><tr><td>Strict fair share</td><td id="strict">—</td></tr><tr><td>Selected slack-taking amount</td><td id="partial">—</td></tr><tr><td>Full slack-taking</td><td id="full">—</td></tr><tr><td>Remaining after your giving</td><td id="remaining">—</td></tr></tbody></table><div style="margin-top:16px"><div class="controlrow"><span class="small">Collective target financed</span><strong id="funded">—</strong></div><div class="bar"><div class="fill" id="fundedBar"></div></div><p class="small" id="shortfall">—</p></div><div class="warning" id="feasibility" hidden></div><details style="margin-top:14px"><summary>Contribution by cause</summary><table class="table"><tbody id="breakdown"></tbody></table></details><p class="small" style="margin-top:13px">Estimates use a synthetic global income model. <a href="#methodology">Read the assumptions and limitations.</a></p></aside></div></section>
+<section class="section" id="causes"><div class="eyebrow">02 / Catalogue</div><h2>What should we accomplish?</h2><p class="intro">Explore what it would cost to prevent disease, relieve severe suffering and secure basic needs. Select any costed objective or inspect its evidence and derivation.</p><div class="panel" style="margin:20px 0"><div class="controlrow" style="flex-wrap:wrap"><div><strong id="catalogueTotal">—</strong><div class="small" id="catalogueStatus">—</div></div><button id="resetCosts">Restore source estimates</button></div><p class="note">Potentially overlapping programs are excluded automatically. <a href="#methodology">See the overlap policy.</a> To explore an excluded program on its own, deselect the conflicting program.</p><div class="tablewrap"><table class="cause-table"><thead><tr><th scope="col">Humanitarian objective</th><th scope="col">Target / evidence type</th><th scope="col">Annual US$ billions</th></tr></thead><tbody id="causeRows"></tbody></table></div></div></section>
+<section class="section" id="philosophy"><div class="eyebrow">03 / Philosophy</div><h2>Mutual aid and the freedom to live our own lives</h2><p class="intro">The Fair Share Project takes its inspiration from R. Jay Wallace's relational account of mutual aid in <em>The Moral Nexus</em>, especially chapter 6, §6.2. What do people in acute need have a claim to, and what can they reasonably demand of those able to help?</p><div class="philosophy-grid">
+<article class="panel"><h3>01. The fair share principle</h3><p>Wallace proposes assessing principles first under general compliance. A plausible principle requires enough sacrifice from the affluent, taken together, to relieve acute need. Wallace describes the standard as the level of sacrifice “that would be sufficient to alleviate the acute need and dependency of the most vulnerable” under general compliance (p. 206). It leaves individuals discretion over how they contribute.</p><blockquote class="quote">“Affluent agents owe it to each of the individuals in the class of potential beneficiaries to do their fair share to provide needed assistance.”<cite><em>The Moral Nexus</em>, p. 207.</cite></blockquote><p>Even if my contribution benefits someone else in the class of potential beneficiaries, a person in need may have a claim against me to participate. Mutual aid is a matter of what we owe to one another, not merely of producing good outcomes.</p></article>
+<article class="panel"><h3>02. A life of one's own</h3><p>People have legitimate interests in their relationships, attachments and projects. Wallace takes seriously objections to principles that would crowd these out, describing the importance of:</p><blockquote class="quote">“the requirements of living a recognizably individual human life”<cite><em>The Moral Nexus</em>, p. 206.</cite></blockquote><p>But the objections of those in acute need are more powerful than objections to making any meaningful contribution at all. A principle must accommodate both sets of interests. Wallace does not stipulate in advance how costly it will be to do so. Discretion helps reconcile beneficence with the need to live a distinctive life reflecting one’s own projects and interests. The calculator asks how demanding a collective response would actually be.</p></article>
+<article class="panel"><h3>03. Discretion and effectiveness</h3><p>Wallace welcomes research on effective aid. Its importance need not entail an obligation to maximize the impartial good. If a program is sufficiently effective, there may be room to choose it even when another program would do more good.</p><blockquote class="quote">“agential discretion to pursue suboptimal projects in fulfillment of our imperfect duty of mutual aid.”<cite><em>The Moral Nexus</em>, p. 206.</cite></blockquote><p>We may have latitude to support causes that fit our commitments, without being at liberty to do nothing. The catalogue enables exploration of worthwhile goals; it does not establish that every listed program is equally effective, or require each donor to fund each one.</p></article>
+<article class="panel"><h3>04. When others fail to contribute</h3><p>In cases of partial compliance, Wallace asks whether beneficiaries' grievances should primarily be directed at affluent people who have not contributed, rather than those who have already done their share.</p><blockquote class="quote">“But this is a question on which there is room for disagreement within the relational framework.”<cite><em>The Moral Nexus</em>, p. 210.</cite></blockquote><p>Wallace acknowledges the force of objections to permitting compliant agents to stop giving when further contributions could make a great difference. Explore strict fair shares, partial slack-taking and full slack-taking in the calculator.</p></article>
+<article class="panel"><h3>05. The duty to rescue</h3><p>Ongoing collective duties do not exhaust our obligations. Wallace distinguishes these from emergencies in which we are especially well placed to help someone at little cost.</p><blockquote class="quote">“our duties in emergency situations that require a spontaneous response from individuals on the scene.”<cite><em>The Moral Nexus</em>, p. 209.</cite></blockquote><p>Someone who has already supported humanitarian programs may still owe an immediate rescue to an imperiled stranger. Paying one's share is not a general exemption from further moral claims.</p></article>
+<article class="panel"><h3>06. What the calculator adds</h3><p>How much would a collective response to acute need require from each of us? The calculator brings funding estimates and a model of income distribution to bear on that question. Its schedules are proposals to examine, not principles derived uniquely from Wallace's theory.</p><p>Two people might agree on the importance of mutual aid but disagree about which needs should be addressed, how the burden should be distributed, or whether compliant agents must cover others' unpaid shares. The project makes those disagreements concrete.</p><p><a href="#calculator">Return to the calculator</a></p></article></div><div class="panel"><h3>Reading and discussion</h3><p>R. Jay Wallace, <a href="https://press.princeton.edu/books/ebook/9780691183923/the-moral-nexus-0"><em>The Moral Nexus</em></a> (Princeton University Press, 2019), ch. 6, §6.2, especially pp. 205–210. See also Liam Murphy, <em>Moral Demands in Nonideal Theory</em> (2000); Peter Singer, “Famine, Affluence, and Morality” (1972); Garrett Cullity, <em>The Moral Demands of Affluence</em> (2004); and Theron Pummer, “Whether and Where to Give” (2016).</p><p class="small">This independent educational project is inspired by Wallace's work. It does not represent an endorsement by him or any university.</p></div></section>
+<section class="section" id="classroom"><div class="eyebrow">04 / Classroom</div><h2>Put your intuitions to the test.</h2><p class="intro">Choose a fictional character to explore the implications of your assumptions. The cards show ideal fair shares using the current portfolio and progressivity. Income alone determines the contribution.</p><div id="characters" class="classgrid" style="margin:22px 0"></div><div class="panel"><h3>Discussion questions</h3><ol><li>Before looking at the results, estimate the contribution needed at each income level. What surprised you?</li><li>Should the wealthy retiree owe more than the graduate student even if their current incomes are similar?</li><li>Change participation for the richest 1% to zero. Who should take up the slack, if anyone?</li><li>What moral claims remain after someone has contributed their fair share?</li><li>How much discretion should a donor have to support a sufficiently effective but suboptimal cause?</li><li>Does the importance of leading a distinctive life justify a limit on what we owe, or merely discretion over how we contribute?</li><li>Should governments coordinate mutual aid instead of relying on voluntary contributions?</li></ol><div class="actions"><button id="print">Print current scenario</button><button id="copyAssumptions">Copy assumptions for discussion</button><button id="resetScenario">Reset calculator</button></div><p class="small">Copied assumptions omit income, household size and donations. Use fictional values when printing.</p><p id="copyStatus" class="small statusline" role="status"></p><div class="print-only"><h3>Scenario inputs and assumptions</h3><pre id="printScenario"></pre></div></div></section>
+<section class="section" id="methodology"><div class="eyebrow">05 / Methodology &amp; data</div><h2>How the numbers work</h2><p class="intro">Version 0.3 · Source audit dated November 28, 2026. Sources, calculation rules and normative assumptions.</p><div class="split" style="margin:22px 0"><div class="panel"><h3>Global income calibration</h3><p>World Bank GNI (via FRED): <strong>$117.704 trillion</strong> in 2025. World Inequality Report 2026, Figure 1.4: <strong>5.6 billion adults</strong>, $30,100 mean PPP income, published rounded income shares and thresholds for eight disjoint bands.</p><p>We scale the PPP thresholds by world nominal GNI / (5.6B × $30,100), about 0.698. Each group’s nominal proxy income equals its published share of GNI. This creates a globally calibrated <em>synthetic</em> distribution, not observed individual market-exchange-rate incomes. It ignores country-level price differences and non-household income in GNI. Personal USD income is compared with the synthetic schedule; this is an approximation, especially outside the US.</p><p><a href="https://fred.stlouisfed.org/series/NYGNPMKTPCDWLD">World Bank / FRED GNI series</a> · <a href="https://wir2026.wid.world/insight/global-economic-inequity/">WIR 2026 Chapter 1, Figure 1.4</a></p><div class="tablewrap"><table class="table" style="min-width:340px"><thead><tr><th>Adult income band</th><th>Income share</th><th>Proxy mean</th></tr></thead><tbody id="bandRows"></tbody></table></div></div><div class="panel"><h3>Contribution schedules</h3><p>Let C be the selected funding target, G world GNI, y annual income per adult, p the progressivity slider (0–1), and W(y) the sum of income above four marginal thresholds.</p><div class="formula">F(y) = C × [(1 − p)y/G + pW(y)/D]<br>W(y) = Σ max(0, y − t)<br>D = Σ Nᵢ W(ȳᵢ)</div><p class="small">Here Nᵢ and ȳᵢ are the synthetic population and mean in band i. W is linear within each band, so the grouped mean integration is exact for the synthetic model. The two schedules both raise C when everyone complies.</p><table class="table"><thead><tr><th>Marginal proxy bracket</th><th>Strong schedule weight</th></tr></thead><tbody id="bracketRows"></tbody></table><p class="small">The thresholds are scaled WIR percentiles, not a normative subsistence floor. Marginal weights are a design choice; real capacity, wealth, taxes, dependents, and country-specific purchasing power are deferred.</p><h3>Noncompliance</h3><p>Let q = Σ (group share of fair contributions × group participation rate) and α be the fraction of unpaid burden accepted. For q &gt; 0, a participating donor pays F(y)[1 + α(1/q − 1)]. The collective funding fraction is q + α(1 − q). At q = 0, no redistribution can finance the target; positive slack-taking is undefined. Contributions beyond income are marked infeasible, not silently capped.</p><p class="small">Collective funding projections assume all participating donors adopt the same α and can afford the result. They are not predictions of actual donations.</p></div></div><div class="panel"><h3>Funding accounting and limitations</h3><p><strong>Evidence classes.</strong> “Gap” subtracts existing baseline spending or uses a published incremental scale-up figure. “Annualized gap” divides a cumulative estimated shortfall over a stated installment window. “Historical gap” is not a remaining balance today. “Proxy” is an extrapolation; “Gross / scenario” does not deduct existing funding. A mixed portfolio is illustrative, not a measured global funding gap.</p><p><strong>Overlap.</strong> Known or plausible nested budgets are conservatively suppressed rather than assigning unsupported overlap percentages. The broad nutrition package replaces vitamin A. The maternal and routine vaccine proxies are also suppressed in the presence of overlapping packages; selecting them separately is possible. Distinct disease funding reports may share delivery infrastructure; no comprehensive bottom-up budget reconciliation is available. Poverty transfers are distinct expenditures, not additional prevented deaths; service demand effects may reduce or increase other costs.</p><p><strong>Endpoints.</strong> Eradication means permanent global cessation of infection; elimination as a public health problem means reaching a specified low burden, not zero disease. Coverage refers to access, prevention to risk reduction, mortality reduction to fewer deaths and backlog treatment to a finite stock of unmet need. None is a guarantee of outcomes.</p><p><strong>Scope.</strong> Many humanitarian needs remain unpriced; climate, AI risk, pandemic preparedness and animal welfare are excluded here. Funds may not be deployable immediately, and government spending is not interchangeable with private donations. No financial entries are stored or transmitted. The website has no analytics or third-party scripts; the hosting service may receive ordinary connection logs. This independent educational model has not been externally peer-reviewed.</p><p id="validation" class="small"></p></div></section></main><footer class="wrap footer">The Fair Share Project · Educational edition 0.3 · November 2026 · All calculations run locally in your browser.</footer>
+<script>const CAUSES = [
+  {
+    "id": "malaria",
+    "name": "Malaria",
+    "group": 1,
+    "goal": "Mortality / incidence reduction",
+    "kind": "Gap",
+    "cost": 5.4,
+    "period": "2024 funding vs 2025 target",
+    "formula": "9.3 − 3.9 = $5.4B. WHO strategy targets 90% reduction in incidence and mortality rates from 2015 by 2030; not eradication.",
+    "links": [
+      [
+        "WHO World Malaria Report 2025",
+        "https://www.who.int/news/item/04-12-2025-new-tools-saved-a-million-lives-from-malaria-last-year-but-progress-under-threat-as-drug-resistance-rises"
+      ],
+      [
+        "WHO strategy",
+        "https://www.who.int/teams/global-malaria-programme/global-technical-strategy-for-malaria-2016-2030"
+      ]
+    ],
+    "default": true
+  },
+  {
+    "id": "tb",
+    "name": "Tuberculosis",
+    "group": 1,
+    "goal": "Mortality / incidence reduction",
+    "kind": "Gap",
+    "cost": 15.4,
+    "period": "2025 funding vs 2027 target",
+    "formula": "22 − 6.6 = $15.4B annually for prevention, diagnosis and treatment; separate R&D target excluded.",
+    "links": [
+      [
+        "WHO Global TB Report 2026",
+        "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2026/tb-financing/4-1-financing-for-tb-prevention--diagnostic-and-treatment-services"
+      ],
+      [
+        "WHO funding facts",
+        "https://www.who.int/news-room/facts-in-pictures/detail/tuberculosis"
+      ]
+    ],
+    "default": true
+  },
+  {
+    "id": "hiv",
+    "name": "HIV / AIDS",
+    "group": 1,
+    "goal": "Elimination as public health threat",
+    "kind": "Gap",
+    "cost": 4.3,
+    "period": "2025 baseline; 2030 target",
+    "formula": "21.9 − 17.6 = $4.3B annual LMIC gap. Not elimination of HIV infection.",
+    "links": [
+      [
+        "UNAIDS 2026 strategy",
+        "https://www.unaids.org/en/2026-2031-global-aids-strategy"
+      ],
+      [
+        "UNAIDS Nov 2026",
+        "https://www.unaids.org/en/story-type/press-release?page=0"
+      ]
+    ],
+    "default": true
+  },
+  {
+    "id": "polio",
+    "name": "Polio",
+    "group": 1,
+    "goal": "Eradication",
+    "kind": "Annualized gap",
+    "cost": 0.11,
+    "period": "2026–29 illustrative installments",
+    "formula": "GPEI reported $440M remaining after pledges; divide by four. Pledges are not receipts; not a newly measured remaining balance.",
+    "links": [
+      [
+        "GPEI financing",
+        "https://polioeradication.org/donors-financing/"
+      ]
+    ],
+    "default": true
+  },
+  {
+    "id": "trachoma",
+    "name": "Trachoma",
+    "group": 2,
+    "goal": "Elimination as public health problem",
+    "kind": "Annualized gap",
+    "cost": 0.075,
+    "period": "2027–30 illustrative installments",
+    "formula": "WHO Jan 2026 estimate $300M for surgery, antibiotics, surveys and research; divide by four, assuming none of that gap has yet been filled.",
+    "links": [
+      [
+        "WHO Jan 2026",
+        "https://www.who.int/news/item/06-01-2026-global-population-requiring-interventions-against-trachoma-falls-below-100-million-for-the-first-time"
+      ]
+    ],
+    "default": true
+  },
+  {
+    "id": "vitamin",
+    "name": "Vitamin A supplementation",
+    "group": 1,
+    "goal": "Prevention / coverage",
+    "kind": "Proxy",
+    "cost": 0.22,
+    "period": "2023 coverage; annual cohort",
+    "formula": "320M reached / 0.75 × 0.25 × $2 ≈ $213M, rounded to $220M. UNICEF reporting populations may differ; average delivery cost not last-mile cost. Replaced by broad nutrition.",
+    "links": [
+      [
+        "UNICEF coverage",
+        "https://data.unicef.org/topic/nutrition/vitamin-a-deficiency/"
+      ],
+      [
+        "UNICEF 2023 report",
+        "https://nutritionconnect.org/media/1627"
+      ],
+      [
+        "GiveWell unit costs",
+        "https://www.givewell.org/international/technical/programs/vitamin-A"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "vaccines",
+    "name": "Zero-dose childhood vaccination",
+    "group": 1,
+    "goal": "Coverage",
+    "kind": "Proxy",
+    "cost": 1.5,
+    "period": "2025 cohort; 2024 unit costs",
+    "formula": "13.5M zero-dose children × $111 ≈ $1.50B. Illustrative unit cost between $73 stable and $115–197 fragile settings; $0.99–2.66B across endpoints. Not a measured funding gap or all undervaccination.",
+    "links": [
+      [
+        "WHO coverage",
+        "https://www.who.int/en/news-room/fact-sheets/detail/immunization-coverage"
+      ],
+      [
+        "IA2030 midterm review",
+        "https://cdn.who.int/media/docs/default-source/immunization/strategy/ia2030/ia2030_mid-term-review_2025_final.pdf?download=true"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "rabies",
+    "name": "Dog-mediated rabies",
+    "group": 1,
+    "goal": "Elimination of human deaths",
+    "kind": "Historical gap",
+    "cost": 0.5571428571428572,
+    "period": "2017 model; seven years",
+    "formula": "Historical $3.9B additional dog vaccination spending / 7; not a current financing gap or elimination of all rabies.",
+    "links": [
+      [
+        "Undurraga et al. 2017",
+        "https://pubmed.ncbi.nlm.nih.gov/28239608/"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "maternal",
+    "name": "Preventable maternal mortality",
+    "group": 1,
+    "goal": "Mortality reduction",
+    "kind": "Historical gap",
+    "cost": 10.4,
+    "period": "2020–30 original planning period",
+    "formula": "UNFPA historical $104B cumulative gap / 10 years. Not a remaining 2026 gap; maternal services may overlap nutrition and surgical care.",
+    "links": [
+      [
+        "UNFPA",
+        "https://www.unfpa.org/resources/at-a-glance-maternal-and-newborn-health-fund"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "hepc",
+    "name": "Hepatitis C",
+    "group": 1,
+    "goal": "Elimination as public health threat",
+    "kind": "Historical gap",
+    "cost": 1.7999999999999998,
+    "period": "2018–30 model (13 years)",
+    "formula": "2020 study: $23.4B incremental above status quo / 13. Testing, treatment and healthcare; not a new funding gap.",
+    "links": [
+      [
+        "Investment case, Lancet Gastroenterology & Hepatology",
+        "https://pubmed.ncbi.nlm.nih.gov/32730785/"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "cervical",
+    "name": "Cervical cancer",
+    "group": 1,
+    "goal": "Prevention / elimination target",
+    "kind": "Gross / scenario",
+    "cost": 0.32,
+    "period": "2017 model; ten years",
+    "formula": "50 low- and lower-middle-income countries: $3.2B discounted gross cost / 10. HPV vaccination and screening; not an incremental gap or worldwide elimination.",
+    "links": [
+      [
+        "2017 scale-up study",
+        "https://pubmed.ncbi.nlm.nih.gov/28691334/"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "nutrition",
+    "name": "Comprehensive undernutrition",
+    "group": 3,
+    "goal": "Coverage / mortality reduction",
+    "kind": "Gap",
+    "cost": 13,
+    "period": "2025–34 scale-up",
+    "formula": "World Bank: approximately $13B additional per year to scale evidence-based interventions. Supersedes vitamin A line; not elimination of hunger.",
+    "links": [
+      [
+        "Investment Framework for Nutrition 2024",
+        "https://www.worldbank.org/en/topic/nutrition/publication/investment-framework-nutrition"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "water",
+    "name": "Safe water and sanitation",
+    "group": 3,
+    "goal": "Universal coverage",
+    "kind": "Historical gap",
+    "cost": 136.1,
+    "period": "2017–30; 2017 prices",
+    "formula": "Range $131.4–140.8B annual spending gap; arithmetic midpoint $136.1B (report central estimate $138B). Infrastructure and public budgets, not charity-only.",
+    "links": [
+      [
+        "World Bank water financing",
+        "https://www.worldbank.org/en/topic/water/publication/funding-a-water-secure-future"
+      ],
+      [
+        "Price basis",
+        "https://connect4impact.worldbank.org/topic/funding-a-water-secure-future-how-governments-can-spend-better-spend-more-water"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "poverty",
+    "name": "Extreme monetary poverty",
+    "group": 4,
+    "goal": "Ongoing deprivation reduction",
+    "kind": "Proxy",
+    "cost": 477,
+    "period": "2025 research; yearly transfers",
+    "formula": "Published approximate $318B/year at older $2.15 PPP line × 1.5 for $3 line = $477B. Target about 1% poverty, not literal zero; excludes administration and macroeconomic effects.",
+    "links": [
+      [
+        "Berkeley research summary",
+        "https://news.berkeley.edu/2026/02/03/a-bold-calculation-what-would-it-cost-to-end-extreme-poverty-worldwide/"
+      ],
+      [
+        "CEGA FAQ",
+        "https://cega.berkeley.edu/end-of-poverty-faq/"
+      ],
+      [
+        "NBER working paper",
+        "https://www.nber.org/papers/w34583"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "hearing",
+    "name": "Ear and hearing care",
+    "group": 2,
+    "goal": "Coverage / rehabilitation",
+    "kind": "Proxy",
+    "cost": 10.905999999999999,
+    "period": "2021 model; 2025 population scenario",
+    "formula": "WHO incremental $1.33/person/year × 8.2B people = $10.906B. Original model prices and coverage; not a current audited gap or universal cure.",
+    "links": [
+      [
+        "WHO fact sheet",
+        "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss"
+      ],
+      [
+        "HEAR modelling study",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8692586/"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "clubfoot",
+    "name": "Congenital clubfoot",
+    "group": 2,
+    "goal": "Treatment coverage",
+    "kind": "Gross / scenario",
+    "cost": 0.1,
+    "period": "Annual birth cohort",
+    "formula": "Up to 200,000 births × $500 per treatment ≈ $100M. Gross cohort scenario; excludes existing treatment, backlog, cost variation.",
+    "links": [
+      [
+        "MiracleFeet incidence",
+        "https://www.miraclefeet.org/about-clubfoot/"
+      ],
+      [
+        "MiracleFeet cost",
+        "https://www.miraclefeet.org/about-us/our-model"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "cataract",
+    "name": "Unoperated cataract",
+    "group": 2,
+    "goal": "Backlog treatment",
+    "kind": "Gross / scenario",
+    "cost": 0.8768758999999999,
+    "period": "2018 prices; illustrative 10 years",
+    "formula": "WHO revised economic annex estimates $8.769B for historical unmet need (including equipment and post-surgery spectacles); spread over 10 years, not annual incidence or a current gap.",
+    "links": [
+      [
+        "WHO World Report on Vision",
+        "https://cdn.who.int/media/docs/default-source/blindness-and-visual-impairment/online-annex_economic-analyis.pdf"
+      ],
+      [
+        "WHO 2026 unmet need",
+        "https://www.who.int/singapore/news/detail-global/11-02-2026-one-in-two-people-facing-cataract-blindness-need-access-to-life-changing-surgery"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "pain",
+    "name": "Palliative pain relief (opioid access)",
+    "group": 2,
+    "goal": "Coverage / alleviation",
+    "kind": "Historical gap",
+    "cost": 0.6,
+    "period": "2017 model; annual",
+    "formula": "Lancet Commission estimated $600M/year at then-current prices for medicines to address unmet need across 20 serious conditions; $145M/year only under best-price procurement. Excludes full palliative care delivery.",
+    "links": [
+      [
+        "Lancet Commission 2017",
+        "https://doi.org/10.1016/S0140-6736(17)32513-8"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "river",
+    "name": "River blindness",
+    "group": 2,
+    "goal": "Transmission elimination",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No sufficiently comparable global incremental cost verified for this release. Not zero cost; excluded from all numerical totals.",
+    "links": [
+      [
+        "WHO NTD road map progress",
+        "https://www.who.int/teams/control-of-neglected-tropical-diseases/global-report-on-neglected-tropical-diseases-2026"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "filariasis",
+    "name": "Lymphatic filariasis",
+    "group": 2,
+    "goal": "Elimination as public health problem",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No sufficiently comparable global incremental cost verified for this release. Not zero cost; excluded from all numerical totals.",
+    "links": [
+      [
+        "WHO NTD road map progress",
+        "https://www.who.int/teams/control-of-neglected-tropical-diseases/global-report-on-neglected-tropical-diseases-2026"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "schisto",
+    "name": "Schistosomiasis",
+    "group": 2,
+    "goal": "Control / elimination",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No sufficiently comparable global incremental cost verified for this release. Not zero cost; excluded from all numerical totals.",
+    "links": [
+      [
+        "WHO NTD road map progress",
+        "https://www.who.int/teams/control-of-neglected-tropical-diseases/global-report-on-neglected-tropical-diseases-2026"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "worms",
+    "name": "Intestinal worms",
+    "group": 2,
+    "goal": "Control / prevention",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No sufficiently comparable global incremental cost verified for this release. Not zero cost; excluded from all numerical totals.",
+    "links": [
+      [
+        "WHO NTD road map progress",
+        "https://www.who.int/teams/control-of-neglected-tropical-diseases/global-report-on-neglected-tropical-diseases-2026"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "sleep",
+    "name": "Sleeping sickness",
+    "group": 1,
+    "goal": "Transmission elimination",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No sufficiently comparable global incremental cost verified for this release. Not zero cost; excluded from all numerical totals.",
+    "links": [
+      [
+        "WHO NTD road map progress",
+        "https://www.who.int/teams/control-of-neglected-tropical-diseases/global-report-on-neglected-tropical-diseases-2026"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "yaws",
+    "name": "Yaws",
+    "group": 2,
+    "goal": "Eradication",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No sufficiently comparable global incremental cost verified for this release. Not zero cost; excluded from all numerical totals.",
+    "links": [
+      [
+        "WHO NTD road map progress",
+        "https://www.who.int/teams/control-of-neglected-tropical-diseases/global-report-on-neglected-tropical-diseases-2026"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "leprosy",
+    "name": "Leprosy",
+    "group": 2,
+    "goal": "Prevention / treatment",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No sufficiently comparable global incremental cost verified for this release. Not zero cost; excluded from all numerical totals.",
+    "links": [
+      [
+        "WHO NTD road map progress",
+        "https://www.who.int/teams/control-of-neglected-tropical-diseases/global-report-on-neglected-tropical-diseases-2026"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "dengue",
+    "name": "Dengue",
+    "group": 1,
+    "goal": "Prevention / mortality reduction",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No sufficiently comparable global incremental cost verified for this release. Not zero cost; excluded from all numerical totals.",
+    "links": [
+      [
+        "WHO NTD road map progress",
+        "https://www.who.int/teams/control-of-neglected-tropical-diseases/global-report-on-neglected-tropical-diseases-2026"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "refractive",
+    "name": "Uncorrected refractive error",
+    "group": 2,
+    "goal": "Backlog treatment",
+    "kind": "Gross / scenario",
+    "cost": 1.6023699,
+    "period": "2018 prices; illustrative 10 years",
+    "formula": "WHO revised annex: $6.988B distance + $9.035B near vision backlog costs, separate from cataract line, divided by 10. Includes some lifetime replacement costs; not recurring annual incidence.",
+    "links": [
+      [
+        "WHO revised economic annex",
+        "https://cdn.who.int/media/docs/default-source/blindness-and-visual-impairment/online-annex_economic-analyis.pdf"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "pneumonia",
+    "name": "Childhood pneumonia",
+    "group": 1,
+    "goal": "Mortality reduction",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No comparable standalone incremental figure included; possible overlap with broader programs. Not zero cost.",
+    "links": [
+      [
+        "Research lead",
+        "https://pubmed.ncbi.nlm.nih.gov/28400955/"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "surgery",
+    "name": "Essential surgical care",
+    "group": 3,
+    "goal": "Coverage",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No comparable standalone incremental figure included; possible overlap with broader programs. Not zero cost.",
+    "links": [
+      [
+        "Research lead",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10367232/"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "family",
+    "name": "Unmet need for family planning",
+    "group": 3,
+    "goal": "Coverage",
+    "kind": "Unpriced",
+    "cost": null,
+    "period": "Research pending",
+    "formula": "No comparable standalone incremental figure included; possible overlap with broader programs. Not zero cost.",
+    "links": [
+      [
+        "Research lead",
+        "https://www.unfpa.org/family-planning"
+      ]
+    ],
+    "default": false
+  },
+  {
+    "id": "custom",
+    "name": "Custom additional target",
+    "group": 4,
+    "goal": "User-defined",
+    "kind": "Custom",
+    "cost": 0,
+    "period": "User-defined",
+    "formula": "Enter a non-overlapping annual cost in billions of dollars. Not verified by this project.",
+    "links": [],
+    "default": false
+  }
+];</script><script>/* Fair Share Project 0.3 — pure calculation module, no external dependencies. */
+const FairShare = (() => {
+  const GNI=117704242012008, ADULTS=5.6e9, PPP_MEAN=30100, SCALE=GNI/(ADULTS*PPP_MEAN);
+  const specs=[['Bottom 50%',.5,.08,0,11500,0],['Middle 40%',.4,.39,11500,65500,1],['Next 9%',.09,.33,65500,250300,2],['Next 0.9%',.009,.12,250300,914300,3],['Next 0.09%',.0009,.04,914300,3700000,3],['Next 0.009%',.00009,.02,3700000,17700000,3],['Next 0.0009%',.000009,.01,17700000,73600000,3],['Top 0.0001%',.000001,.01,73600000,Infinity,3]];
+  const bands=specs.map(([name,p,s,lo,hi,group])=>({name,p,s,lo:lo*SCALE,hi:hi*SCALE,group,n:p*ADULTS,mean:s*GNI/(p*ADULTS)}));
+  const cuts=[11500,65500,250300,914300].map(n=>n*SCALE);
+  const strong=y=>cuts.reduce((a,t)=>a+Math.max(0,y-t),0);
+  // W(y) is linear in each income band, so band mean exactly integrates W for the synthetic distribution.
+  const D=bands.reduce((s,b)=>s+b.n*strong(b.mean),0);
+  const clean=(v,min,max)=>Math.min(max,Math.max(min,Number.isFinite(+v)?+v:min));
+  const weight=(y,p)=>(1-p)*y/GNI+p*strong(y)/D;
+  const shares=p=>[0,1,2,3].map(g=>bands.filter(b=>b.group===g).reduce((s,b)=>s+b.n*weight(b.mean,p),0));
+  const groupFor=y=>y<cuts[0]?0:y<cuts[1]?1:y<cuts[2]?2:3;
+  function calculate(y,B,p,rates,slack){
+    y=clean(y,0,1e15); B=clean(B,0,1e17);p=clean(p,0,1);slack=clean(slack,0,1);
+    const groupShares=shares(p),q=Math.min(1,groupShares.reduce((s,v,i)=>s+v*clean(rates[i],0,1),0)), ideal=B*weight(y,p);
+    const full=B===0?0:q>0?ideal/q:null,partial=full===null?(slack===0?ideal:null):ideal+slack*(full-ideal),funded=q>0?Math.min(1,q+slack*(1-q)):0;
+    return {ideal,flat:B*y/GNI,full,partial,q,funded,groupShares,group:groupFor(y),feasible:partial!==null&&partial<=y+1e-9,shortfall:B*(1-funded)};
+  }
+  // Exclude known nesting; other shared platform overlaps cannot be priced from separate reports.
+  const exclusions=[['nutrition','vitamin'],['polio','vaccines'],['malaria','vaccines'],['cervical','vaccines'],['nutrition','maternal']];
+  function reconcile(ids){const s=new Set(ids),removed=[];for(const [a,b] of exclusions){if(s.has(a)&&s.has(b)){s.delete(b);removed.push([b,a]);}}return {ids:[...s],removed};}
+  return {GNI,ADULTS,PPP_MEAN,SCALE,bands,cuts,D,strong,weight,shares,groupFor,calculate,reconcile};
+})();
+if(typeof module!=='undefined')module.exports=FairShare;
+</script><script>const M=FairShare,$=id=>document.getElementById(id),num=id=>Math.max(0,Math.min(1e15,Number($(id).value)||0)),pct=x=>(100*x).toLocaleString('en-US',{maximumFractionDigits:2})+'%',money=x=>x===null?'Not feasible':x.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:x<10?2:0}),bill=x=>'$'+(x/1e9).toLocaleString('en-US',{maximumFractionDigits:3})+'B';
+const people=[['Graduate student',32000,1,'Modest income; uncertain future earnings.'],['Young professional',120000,1,'Single; rising earnings.'],['Wealthy retiree',40000,1,'$5M in assets; income only is counted.'],['Working parent',65000,1,'Two dependent children; not adjusted.'],['Affluent household',350000,2,'Two adults sharing income equally.'],['Billionaire',10000000,1,'$2B in assets; income only is counted.']];
+const presetDescriptions={core:'Five annual or annualized disease financing targets.',death:'Adds maternal health, disease prevention and childhood health.',suffering:'Adds disability, vision, hearing and pain relief.',needs:'Adds water, sanitation and comprehensive nutrition.',broad:'Adds an extreme-poverty cash transfer scenario.',none:'Choose individual objectives in the catalogue.'};
+let active='core',selected=new Set(CAUSES.filter(c=>c.default).map(c=>c.id)),costs=Object.fromEntries(CAUSES.map(c=>[c.id,c.cost]));
+function applyPreset(k){active=k; const level={death:1,suffering:2,needs:3,broad:4}[k];selected=new Set(CAUSES.filter(c=>c.cost!==null&&c.id!=='custom'&&(k==='core'?c.default:k==='none'?false:c.default||c.group<=level)).map(c=>c.id));sync();render()}
+function sync(){for(const c of CAUSES){if(c.cost!==null)$('sel-'+c.id).checked=selected.has(c.id)}for(const b of document.querySelectorAll('[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===active));$('presetNote').textContent=presetDescriptions[active]||presetDescriptions.none}
+function pickPerson(i){const [name,y,n,note]=people[i];$('income').value=y;$('adults').value=n;$('personNote').textContent=name+' · '+note;render();document.getElementById('calculator').scrollIntoView();$('income').focus({preventScroll:true})}
+people.forEach(([name,y,n,note],i)=>{const b=document.createElement('button');b.textContent=name;b.className='person';b.addEventListener('click',()=>pickPerson(i));$('personButtons').append(b);const card=document.createElement('button');card.innerHTML=`<strong>${name}</strong><span>${money(y)} annual ${n>1?'household':'individual'} income</span><span>${note}</span><span class="amount" id="char-${i}">—</span><span>Annual ideal fair share</span>`;card.addEventListener('click',()=>pickPerson(i));$('characters').append(card)});
+const groups=['Bottom 50%','Middle 40%','Next 9%','Top 1%'];groups.forEach((g,i)=>{const d=document.createElement('div');d.className='field';d.innerHTML=`<div class="controlrow"><label for="group-${i}">${g}</label><strong id="groupVal-${i}">100%</strong></div><input id="group-${i}" type="range" min="0" max="100" value="100"><p class="small" id="groupShare-${i}"></p>`;$('groupControls').append(d);$('group-'+i).addEventListener('input',render)});
+for(const c of CAUSES){const tr=document.createElement('tr');tr.id='row-'+c.id;const links=c.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join(' · ');tr.innerHTML=`<td><label>${c.cost===null?'':`<input id="sel-${c.id}" type="checkbox" aria-label="Include ${c.name}">`}<span>${c.name}</span></label><details><summary>Source &amp; derivation</summary><p class="small">${c.period}. ${c.formula}</p><p class="small">${links}</p></details><div class="small" id="status-${c.id}"></div></td><td>${c.goal}<br><span class="tag">${c.kind}</span></td><td>${c.cost===null?'Not priced':`<input id="cost-${c.id}" type="number" min="0" max="1000000" step="any" aria-label="Annual cost in billions for ${c.name}" value="${+c.cost.toFixed(6)}">`}</td>`;$('causeRows').append(tr);if(c.cost!==null){$('sel-'+c.id).addEventListener('change',e=>{if(e.target.checked)selected.add(c.id);else selected.delete(c.id);active='none';sync();render()});$('cost-'+c.id).addEventListener('input',()=>{costs[c.id]=Math.max(0,Math.min(1e6,Number($('cost-'+c.id).value)||0));render()})}}
+function render(){const y=num('income'),n=Number($('adults').value),p=num('progress')/100,alpha=num('slack')/100,uniform=num('participation')/100,mode=$('participationMode').value,rs=mode==='uniform'?groups.map(()=>uniform):groups.map((g,i)=>num('group-'+i)/100),rec=M.reconcile([...selected]),chosen=CAUSES.filter(c=>rec.ids.includes(c.id)),B=chosen.reduce((s,c)=>s+costs[c.id]*1e9,0),r=M.calculate(y/n,B,p,rs,alpha),total=x=>x===null?null:x*n;
+$('uniform').hidden=mode!=='uniform';$('groupControls').hidden=mode!=='groups';$('progressValue').textContent=pct(p);$('participationValue').textContent=pct(uniform);$('slackValue').textContent=pct(alpha);groups.forEach((g,i)=>{$('groupVal-'+i).textContent=pct(num('group-'+i)/100);$('groupShare-'+i).textContent=pct(r.groupShares[i])+' of ideal contributions under this schedule'});
+$('ideal').textContent=money(total(r.ideal));$('idealRate').textContent=(y?pct(total(r.ideal)/y):'0%')+' of annual income · full compliance';$('monthly').textContent=money(total(r.ideal)/12);$('flat').textContent=money(total(r.flat));$('budget').textContent=bill(B);$('worldRate').textContent=(B/M.GNI*100).toFixed(4)+'%';$('strict').textContent=money(total(r.ideal));$('partial').textContent=money(total(r.partial));$('full').textContent=money(total(r.full));$('remaining').textContent=r.partial===null?'Not feasible':money(Math.max(0,total(r.partial)-num('given')));$('funded').textContent=B===0?'No target':pct(r.funded);$('fundedBar').style.width=(B===0?0:r.funded*100)+'%';$('shortfall').textContent=B===0?'Select at least one positive funding target.':`${pct(r.q)} paid before slack-taking · ${bill(r.shortfall)} still unfunded per year.`;
+const gap=chosen.filter(c=>['Gap','Annualized gap'].includes(c.kind)&&Math.abs(costs[c.id]-c.cost)<1e-8).reduce((s,c)=>s+costs[c.id]*1e9,0);$('composition').textContent=`${bill(gap)} published annual or annualized gaps; ${bill(Math.max(0,B-gap))} other cost scenarios. See sources in the catalogue.`;$('overlapNotice').hidden=!rec.removed.length;$('overlapNotice').textContent=rec.removed.map(([a,b])=>CAUSES.find(c=>c.id===a).name+' excluded because '+CAUSES.find(c=>c.id===b).name+' is selected.').join(' ');
+$('feasibility').hidden=!(B>0&&(r.q===0||!r.feasible||rs[r.group]===0));$('feasibility').textContent=r.q===0?'No assessed contributions are paid; redistribution cannot fund the target.':!r.feasible?'Your selected contribution exceeds your annual income. The collective projection is algebraic, not economically feasible.':'Your income group has zero modeled participation. The individual figure is a hypothetical participant amount, not part of the collective forecast.';
+$('catalogueTotal').textContent=bill(B)+' per year';$('catalogueStatus').textContent=chosen.length+' selected and counted · '+rec.removed.length+' suppressed · '+CAUSES.filter(c=>c.cost===null).length+' unpriced';for(const c of CAUSES){const sup=rec.removed.find(x=>x[0]===c.id);$('status-'+c.id).textContent=sup?'Excluded from total: potential overlap.':c.cost!==null&&Math.abs(costs[c.id]-c.cost)>1e-8?'User-edited scenario.':''}
+$('breakdown').innerHTML=chosen.length?chosen.map(c=>`<tr><td>${c.name}</td><td>${money(total(M.calculate(y/n,costs[c.id]*1e9,p,rs,alpha).ideal))}</td></tr>`).join(''):'<tr><td>No selected targets</td><td>—</td></tr>';people.forEach(([name,py,pn],i)=>{$('char-'+i).textContent=money(pn*M.calculate(py/pn,B,p,[1,1,1,1],0).ideal)})}
+for(const id of ['income','adults','progress','participation','participationMode','slack','given'])$(id).addEventListener('input',()=>{if(id==='income'||id==='adults')$('personNote').textContent='Custom income scenario. Nothing is sent to a server.';render()});for(const b of document.querySelectorAll('[data-preset]'))b.addEventListener('click',()=>applyPreset(b.dataset.preset));$('resetCosts').addEventListener('click',()=>{for(const c of CAUSES){costs[c.id]=c.cost;if(c.cost!==null)$('cost-'+c.id).value=+c.cost.toFixed(6)}render()});function scenarioSummary(includePrivate=false){
+ const p=num('progress'), mode=$('participationMode').value, uniform=num('participation'), alpha=num('slack');
+ const rec=M.reconcile([...selected]);const chosen=CAUSES.filter(c=>rec.ids.includes(c.id));
+ const budget=chosen.reduce((s,c)=>s+costs[c.id]*1e9,0);
+ const lines=['The Fair Share Project | Educational edition 0.3','Selected goals: '+(chosen.length?chosen.map(c=>c.name+' ('+bill(costs[c.id]*1e9)+'/yr)').join('; '):'None'),'Annual target: '+bill(budget),'Progressivity: '+p+'%','Participation: '+(mode==='uniform'?uniform+'% in each income group':groups.map((g,i)=>g+': '+num('group-'+i)+'%').join('; ')),'Slack accepted: '+alpha+'%'];
+ if(rec.removed.length)lines.push('Excluded for overlap: '+rec.removed.map(([a,b])=>CAUSES.find(c=>c.id===a).name).join('; '));
+ if(includePrivate){lines.push('Annual income: '+money(num('income')),'Adults: '+$('adults').value,'Already contributed: '+money(num('given')),'Ideal fair share: '+$('ideal').textContent,'Selected contribution: '+$('partial').textContent,'Collective funding: '+$('funded').textContent)}
+ return lines.join('\n');
+}
+function updatePrint(){$('printScenario').textContent=scenarioSummary(true)}
+$('print').addEventListener('click',()=>{updatePrint();window.print()});window.addEventListener('beforeprint',updatePrint);
+$('copyAssumptions').addEventListener('click',async()=>{const t=scenarioSummary();try{await navigator.clipboard.writeText(t);$('copyStatus').textContent='Assumptions copied (no personal financial entries).'}catch{window.prompt('Copy these assumptions for discussion:',t);$('copyStatus').textContent='Assumptions contain no personal financial entries.'}});
+$('resetScenario').addEventListener('click',()=>{for(const [id,v] of Object.entries({income:50000,adults:1,progress:50,participation:100,participationMode:'uniform',slack:0,given:0}))$(id).value=v;groups.forEach((g,i)=>{$('group-'+i).value=100});$('personNote').textContent='Use your own income or a fictional case. Entries stay in your browser.';$('copyStatus').textContent='Calculator reset.';$('resetCosts').click();applyPreset('core');});
+const base=CAUSES.filter(c=>c.default).reduce((s,c)=>s+c.cost*1e9,0);$('heroCost').textContent=bill(base);$('heroRate').textContent=(base/M.GNI*100).toFixed(3)+'%';$('heroCount').textContent=CAUSES.filter(c=>c.id!=='custom').length;$('bandRows').innerHTML=M.bands.map(b=>`<tr><td>${b.name}</td><td>${pct(b.s)}</td><td>${money(b.mean)}</td></tr>`).join('');$('bracketRows').innerHTML=[0,...M.cuts].map((t,i)=>`<tr><td>${money(t)}${i===4?'+':' – '+money(M.cuts[i])}</td><td>${i}×</td></tr>`).join('');$('validation').textContent='Reproducible calculation tests and the source data are included in the downloadable project package.';sync();render();
+</script></body></html>
